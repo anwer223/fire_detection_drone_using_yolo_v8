@@ -1,9 +1,8 @@
 import torch
 import cv2
-from sensors import MWIR, LWIR, UVGasSensor# Your sensor libs
+from sensors import MWIR, LWIR, UVGasSensor
 import argparse
 
-# Add at the top
 parser = argparse.ArgumentParser()
 parser.add_argument('--mode', choices=['real', 'sim'], default='sim')
 parser.add_argument('--dataset', type=str, default='test_kabylie')
@@ -12,7 +11,7 @@ args = parser.parse_args()
 class FireDetector:
     def __init__(self, mode='sim'):
         if mode == 'sim':
-            from sensors.simulated import MockMWIR, MockUVGas  # Create these
+            from sensors.simulated import MockMWIR, MockUVGas 
             self.mwir = MockMWIR()
             self.uv_gas = MockUVGas()
         else:
@@ -46,4 +45,5 @@ class FireDetector:
             'fire': is_fire,
             'location': self._triangulate(yolo_results),
             'time': datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
         }
