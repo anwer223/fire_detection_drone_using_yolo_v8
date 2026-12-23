@@ -25,12 +25,10 @@ class FireDetector:
         self.uv_gas = UVGasSensor()
 
     def detect(self):
-        # Get synchronized data
         rgb = get_camera_frame()  # 640x640 numpy array
         mwir_temp = self.mwir.get_max_temp()
         uv, co2 = self.uv_gas.read()
         
-        # YOLO Detection
         yolo_results = self.yolo(rgb)
         fire_conf = yolo_results[0].boxes.conf.max().item()
         
